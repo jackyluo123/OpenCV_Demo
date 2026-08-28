@@ -1,0 +1,42 @@
+﻿<Window x:Class="WebcamApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WebcamApp"
+        mc:Ignorable="d"
+        Title="WebcamApp" Height="450" Width="800" MinHeight="500" MinWidth="450">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <DockPanel Grid.Row="0">
+            <Grid DockPanel.Dock="Left">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="5,5,5,0">
+                    <TextBlock>
+                        <Run>Contour Min</Run><LineBreak/>
+                        <Run>Area Filter</Run>
+                    </TextBlock>
+                    <TextBox Width="100" Text="{Binding AreaFilter}" Height="25" Margin="5,0,0,0"/>
+                </StackPanel>
+            </Grid>
+            <GroupBox Grid.Row="0" Header="Webcam">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Image Source="{Binding CurrentFrame}" Stretch="Uniform"/>
+                    <TextBlock HorizontalAlignment="Right" VerticalAlignment="Top">
+                        <Run Text="FPS: "/><Run Text="{Binding FPS}"/>
+                    </TextBlock>
+                    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="5">
+                        <Button Content="Start Camera" Command="{Binding StartCameraCommand}" Width="100" Margin="0,0,15,0"/>
+                        <Button Content="Stop Camera" Command="{Binding StopCameraCommand}" Width="100"/>
+                    </StackPanel>
+                </Grid>
+            </GroupBox>
+        </DockPanel>
+    </Grid>
+</Window>
